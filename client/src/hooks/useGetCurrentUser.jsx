@@ -11,7 +11,9 @@ function useGetCurrentUser() {
         const getCurrentUser = async () => {
             try {
               const result=await axios.get(`${serverUrl}/api/user/me`,{withCredentials:true})
-              dispatch(setUserData(result.data))
+              if (result.data && typeof result.data === "object") {
+                dispatch(setUserData(result.data))
+              }
             } catch (error) {
 console.log(error)
             }
